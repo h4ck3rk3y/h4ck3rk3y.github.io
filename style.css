@@ -1,0 +1,380 @@
+/* gyani.net: one stylesheet, no build.
+   The page is a notebook sheet: a red margin line down the left, prose to the
+   right of it, and dates and section names written in the margin. */
+
+:root {
+  --paper: #f8f4e9;
+  --ink: #25211b;
+  --faded: #6b6250;
+  --blue: #26399a;
+  --margin-line: #dc9a96;
+  --wash: rgba(37, 33, 27, 0.06);
+  --margin: 8.5rem;
+  --gap: 1.75rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1a16;
+    --ink: #e9e1cd;
+    --faded: #a79d88;
+    --blue: #a9b8f5;
+    --margin-line: #8a4743;
+    --wash: rgba(233, 225, 205, 0.07);
+  }
+}
+
+html {
+  font-size: 118.75%; /* 19px */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", P052, Georgia, serif;
+  line-height: 1.62;
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- the sheet ---------------------------------------------------------- */
+
+.sheet {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 46rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 7rem 0;
+}
+
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--margin);
+  border-left: 1px solid var(--margin-line);
+}
+
+main,
+nav.site {
+  margin-left: calc(var(--margin) + var(--gap));
+}
+
+main {
+  overflow-wrap: break-word;
+}
+
+/* Anything with .note is written in the margin, level with what follows it.
+   Only `left` is set, so it keeps the vertical position it has in the flow. */
+.note {
+  position: absolute;
+  left: 0;
+  width: calc(var(--margin) - 1rem);
+  margin: 0;
+  text-align: right;
+  font-size: 0.84rem;
+  font-style: italic;
+  font-weight: normal;
+  line-height: 1.928; /* shares a baseline with the 1rem body line */
+  color: var(--faded);
+}
+
+/* ---- type --------------------------------------------------------------- */
+
+h1 {
+  margin: 0 0 1.6rem;
+  font-size: 2.3rem;
+  font-weight: normal;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+h2,
+h3,
+h4 {
+  margin: 2.4rem 0 0.6rem;
+  font-size: 1.22rem;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+h3,
+h4 {
+  font-size: 1rem;
+}
+
+p,
+ul,
+ol,
+blockquote,
+pre,
+table,
+figure {
+  margin: 0 0 1.05rem;
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--paper);
+}
+
+/* ---- site nav on inner pages ------------------------------------------- */
+
+nav.site {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3.5rem;
+  font-size: 0.84rem;
+}
+
+nav.site a {
+  color: var(--faded);
+  text-decoration: none;
+}
+
+nav.site a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+/* ---- home --------------------------------------------------------------- */
+
+.home h1 {
+  margin-bottom: 2.2rem;
+}
+
+/* The photo sits in the margin, level with the name. Multiply lets the paper
+   show through the white of the print. */
+.portrait {
+  position: absolute;
+  left: calc(var(--margin) - 1rem - 6.5rem);
+  width: 6.5rem;
+  height: auto;
+  border-radius: 2px;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  .portrait {
+    mix-blend-mode: normal;
+    opacity: 0.9;
+  }
+}
+
+.home section {
+  margin-top: 2.6rem;
+}
+
+.handle {
+  font-variant-numeric: lining-nums;
+}
+
+/* ---- archived posts ----------------------------------------------------- */
+
+article h1 {
+  margin-bottom: 0.3rem;
+}
+
+article .note {
+  line-height: 3.06; /* sits on the baseline of the title */
+}
+
+.subtitle {
+  margin-bottom: 2rem;
+  font-style: italic;
+  color: var(--faded);
+}
+
+article h1:last-of-type + :not(.subtitle) {
+  margin-top: 1.6rem;
+}
+
+article img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.6rem 0;
+}
+
+article iframe,
+article video {
+  max-width: 100%;
+}
+
+blockquote {
+  margin-left: 0;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--margin-line);
+  color: var(--faded);
+  font-style: italic;
+}
+
+code,
+pre {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-variant-numeric: normal;
+}
+
+code {
+  padding: 0.08em 0.3em;
+  background: var(--wash);
+  border-radius: 2px;
+}
+
+pre {
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  background: var(--wash);
+  line-height: 1.5;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+}
+
+table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+th,
+td {
+  padding: 0.35rem 1.2rem 0.35rem 0;
+  border-bottom: 1px solid var(--wash);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  border-bottom-color: var(--faded);
+  font-weight: bold;
+}
+
+hr {
+  width: 4rem;
+  margin: 2.4rem 0;
+  border: 0;
+  border-top: 1px solid var(--margin-line);
+}
+
+li + li {
+  margin-top: 0.3rem;
+}
+
+.back {
+  margin-top: 3.5rem;
+  font-size: 0.84rem;
+}
+
+/* ---- archive index ------------------------------------------------------ */
+
+main > section {
+  margin-top: 2.6rem;
+}
+
+.posts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.posts li {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr;
+  margin: 0;
+  padding: 0.16rem 0;
+}
+
+.posts.plain li {
+  grid-template-columns: 1fr;
+}
+
+.posts time {
+  font-size: 0.84rem;
+  line-height: 1.928;
+  color: var(--faded);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.sub {
+  margin-left: 0.35rem;
+  font-style: italic;
+  color: var(--faded);
+}
+
+/* ---- small screens: the margin narrows and notes move into the column --- */
+
+@media (max-width: 44rem) {
+  :root {
+    --margin: 1.1rem;
+    --gap: 1.1rem;
+  }
+
+  html {
+    font-size: 112.5%; /* 18px */
+  }
+
+  .sheet {
+    padding: 2.5rem 1.1rem 4rem 0;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .note,
+  article .note {
+    position: static;
+    width: auto;
+    margin-bottom: 0.2rem;
+    text-align: left;
+    line-height: 1.62;
+  }
+
+  nav.site {
+    margin-bottom: 2.4rem;
+  }
+
+  .portrait {
+    position: static;
+    display: block;
+    width: 5rem;
+    margin-bottom: 1.2rem;
+  }
+}
+
+@media print {
+  .sheet::before,
+  nav.site,
+  .back {
+    display: none;
+  }
+}

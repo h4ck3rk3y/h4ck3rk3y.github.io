@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Version Software | Gyanendra Mishra</title>
+<meta name="description" content=".. what are those numbers?">
+<meta name="author" content="Gyanendra Mishra">
+<meta property="og:title" content="How to Version Software">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gyani.net/blog/how-to-version-software/">
+<meta property="og:image" content="https://gyani.net/img/blog/go-jek.png">
+<link rel="canonical" href="https://gyani.net/blog/how-to-version-software/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+<nav class="site"><a href="/">Gyanendra Mishra</a> <a href="/archive/">Archive</a></nav>
+<main>
+<article>
+<p class="note"><time datetime="2017-07-11">11 July 2017</time></p>
+<h1>How to Version Software</h1>
+<p class="subtitle">.. what are those numbers?</p>
+<p>Today in class, we had a small discussion on how to version software. The discussion started while we were going through someones ruby Gemspec file. The coach asked:</p>
+
+<blockquote>
+  <p>What is the ~&gt; symbol?</p>
+</blockquote>
+
+<p>This was followed by the question.</p>
+
+<blockquote>
+  <p>What does version 6.5.1 even mean?</p>
+</blockquote>
+
+<p>Think. If used properly, it has something to do with compatibility.</p>
+
+<p>The major version number(6 in our case) indicates that some code has been depreciated or removed. So if you shift from version 6.x.x to version 7.x.x something might break. That is version 7 might not be backwards compatible. The code might not follow the original contract</p>
+
+<p>The middle number indicates addition of features. Your existing code will not break but they have something new that you should look at. The code follows the original contract and does more.</p>
+
+<p>The minor version number or the least significant one indicates that there has been a bug fix or a change in implementation while the contract remains the same and untouched.</p>
+
+<p>The operator ~&gt; indicates that it can be any version greater than the given number as long as the major version number is the same.</p>
+
+<p>A lot of projects use arbitrary numbers, I guess if we all follow a convention a lot less things might break.</p>
+
+<h2 id="an-external-software-might-break-the-contract-that-it-initially-followed-am-i-doomed">An external software might break the contract that it initially followed, am I doomed?</h2>
+
+<p><img loading="lazy" src="/img/blog/boom.gif" alt="Boom" /></p>
+
+<p>No silly. Write tests for the interface to the external application. Ensure that your contract never breaks.</p>
+
+<p><img loading="lazy" src="/img/blog/obama.gif" alt="Drop Mic" /></p>
+
+</article>
+<p class="back"><a href="/archive/">Back to the archive</a></p>
+
+</main>
+</div>
+</body>
+</html>

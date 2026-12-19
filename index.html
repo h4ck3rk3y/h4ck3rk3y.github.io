@@ -1,74 +1,45 @@
----
-layout: page
-title: "Gyanendra Mishra"
-subtitle: Δ @ Palantir 
-css: "/css/index.css"
-meta-title: "Gyanendra Mishra"
-meta-description: "Hi I am Gyanendra and I have done a Bachelors in Computer Science from BITS Pilani. I love to program. I am interested in information security and software development. I go by @h4ck3rk3y on github and by gyani everywhere else."
-bigimg:
-  - "/img/blog/nepal/abc.jpg": "Annapurna Base Camp, Nepal (2016)"
-  - "/img/blog/nepal/fewatal.jpg": "Fewa Tal, Pokhara, Nepal (2016)"
-  - "/img/big-imgs/phongnha.jpg" : "Phong Nha Ke Bang, Vietnam (2015)"
-  - "/img/big-imgs/bangkok.jpg" : "Bangkok, Thailand (2016)"
-  - "/img/big-imgs/trolltunga.jpg" : "Trolltunga, Norway (2014)"
-  - "/img/big-imgs/siemreap.jpg" : "Siem Reap, Cambodia (2015)"
-  - "/img/big-imgs/andamans.jpg" : "Andaman Islands, India (2014)"
-  - "/img/big-imgs/tsangpo.jpg" : "Ladakh, India (2015)"
-  - "/img/big-imgs/nhatrang.jpg" : "Nha Trang, Vietnam (2015)"
-  - "/img/big-imgs/penh.jpg" : "Phnom Penh, Camobdia (2015)"
-  - "/img/big-imgs/kuangsi.jpg" : "Luang Prabang, Laos (2016)"
-  - "/img/big-imgs/Santorini.jpg": "Sunset at Oia, Santorini, Greece (2016)"
-  - "/img/big-imgs/Pantheon.jpg": "Pantheon, Athens, Greece (2016)"
-  - "/img/blog/dharamsala/rainbow.jpg": "Triund, Dharamsala, India (2016)"
-  - "/img/blog/danube.jpg": "Budapest, Hungary (2017)"
-  - "/img/blog/welcome_melaka.jpg": "Melaka, Malasyia (2017)"
-  - "/img/blog/buckingham.jpg": "Buckingham Palace, London, UK (2017)"
-  - "/img/blog/schnitzel.jpg": "Weiener Schnitzel, Austria, Vienna (2017)"
-  - "/img/blog/north-east/brahmaputra.jpg": "Brahmaputra River, Tezpur, Assam, India (2017)"
-  - "/img/blog/north-east/root.jpg": "Root Bridge, Mawlynnong, Meghalya, India (2017)"
-  - "/img/big-imgs/windermere.jpg": "Lake Windermere, England (2018)"
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyanendra Mishra</title>
+<meta name="description" content="Gyanendra Mishra, also known as Gyani. Building TabTabTab in London.">
+<meta name="author" content="Gyanendra Mishra">
+<meta property="og:title" content="Gyanendra Mishra">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gyani.net/">
+<meta property="og:image" content="https://gyani.net/img/gyanendra.jpg">
+<link rel="canonical" href="https://gyani.net/">
+<link rel="alternate" type="application/rss+xml" title="Gyanendra Mishra" href="/feed.xml">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+<main class="home">
 
----
+<img class="portrait" src="/img/gyanendra.jpg" alt="Gyanendra Mishra" width="400" height="400">
 
-<div class="index-posts-title">Blog</div>
+<h1>Gyanendra Mishra</h1>
 
-<div class="posts-list">
-  {% for post in paginator.posts %}
-  <article class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-	  <h2 class="post-title">{{ post.title }}</h2>
+<p>I am Gyanendra. I am building <a href="https://tabtabtab.ai">TabTabTab</a>. I live in London. I believe robotics will get us longevity through wet labs that run 24x7, cities on Mars, and maybe even a Dyson sphere in our lifetime.</p>
 
-	  {% if post.subtitle %}
-	  <h3 class="post-subtitle">
-	    {{ post.subtitle }}
-	  </h3>
-	  {% endif %}
-    </a>
+<p>Previously I spent three years at <a href="https://www.palantir.com/">Palantir</a> as a forward deployed engineer, working on mission critical problems across its government and commercial efforts. From there I joined a few Palantir colleagues at <a href="https://www.kurtosis.com/">Kurtosis</a> to work on dev tools. Before both I worked on networking at <a href="https://www.bloomberg.com/company/">Bloomberg</a>.</p>
 
-    <p class="post-meta">
-      Posted on {{ post.date | date: "%B %-d, %Y" }}
-    </p>
+<p>I studied computer science at <a href="https://en.wikipedia.org/wiki/BITS_Pilani">BITS Pilani</a> and got my start in security, writing scripts for <a href="https://seclists.org/nmap-dev/2015/q3/237">Nmap</a> in <a href="https://summerofcode.withgoogle.com/">Google Summer of Code</a>.</p>
 
-    <div class="post-entry">
-      {{ post.content | truncatewords: 50 | strip_html | xml_escape}}
-	  <a href="{{ post.url | prepend: site.baseurl }}" class="post-read-more">[More]</a>
-    </div>
+<section>
+<h2 class="note">Writing</h2>
+<p>Nothing new yet. Ten years of older posts, on travel, running and a long series of monthly check-ins, are in the <a href="/archive/">archive</a>.</p>
+</section>
 
-   </article>
-  {% endfor %}
+<section>
+<h2 class="note">Elsewhere</h2>
+<p>I'm <span class="handle">h4ck3rk3y</span> on <a href="https://github.com/h4ck3rk3y">GitHub</a> and <span class="handle">gyani1595</span> on <a href="https://x.com/gyani1595">X</a>. I'm also on <a href="https://www.linkedin.com/in/mishragyanendra/">LinkedIn</a>, or you can <a href="mailto:anomaly.the@gmail.com">email me</a>. <a href="/about/">Still fascinated?</a></p>
+</section>
+
+</main>
 </div>
-
-{% if paginator.total_pages > 1 %}
-<ul class="pager main-pager">
-  {% if paginator.previous_page %}
-  <li class="previous">
-    <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-  </li>
-  {% endif %}
-  {% if paginator.next_page %}
-  <li class="next">
-    <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-  </li>
-  {% endif %}
-</ul>
-{% endif %}
+</body>
+</html>

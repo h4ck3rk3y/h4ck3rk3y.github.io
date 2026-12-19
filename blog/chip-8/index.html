@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing an Emulator in Go | Gyanendra Mishra</title>
+<meta name="description" content=".. I&#39;ve been wanting to do this for a while">
+<meta name="author" content="Gyanendra Mishra">
+<meta property="og:title" content="Writing an Emulator in Go">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gyani.net/blog/chip-8/">
+<meta property="og:image" content="https://raw.githubusercontent.com/h4ck3rk3y/go-8/master/screenshots/PONG.png">
+<link rel="canonical" href="https://gyani.net/blog/chip-8/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+<nav class="site"><a href="/">Gyanendra Mishra</a> <a href="/archive/">Archive</a></nav>
+<main>
+<article>
+<p class="note"><time datetime="2018-05-16">16 May 2018</time></p>
+<h1>Writing an Emulator in Go</h1>
+<p class="subtitle">.. I&#39;ve been wanting to do this for a while</p>
+<p><img loading="lazy" src="https://raw.githubusercontent.com/h4ck3rk3y/go-8/master/screenshots/PONG.png" alt="PONG" /></p>
+
+<p>I’ve spent the last couple of weeks writing a CHIP-8 emulator in my free time. I have been talking about writing an emulator in my blog
+for a while now. I wanted to write a Z80 emulator after playing Metal Gear Solid Ground Zero but I settled for writing a CHIP-8 emulator.</p>
+
+<h2 id="what-is-an-emulator">What is an Emulator?</h2>
+
+<blockquote>
+  <p>In computing, an emulator is hardware or software that enables one computer system (called the host) to behave like another computer system (called the guest).</p>
+</blockquote>
+
+<p>The above quote has been copied from Wikipedia</p>
+
+<h2 id="why-an-emulator">Why an Emulator?</h2>
+
+<p>I’ve been fascinated with an emulator ever since I was a kid. I think my first emulator was CVGX, I spent countless hours playing
+TEKKEN 3 on it only to realize that it was emulating a PlayStaiton 1. Then I spent countless hours playing Smackdown Here Comes the pain
+after figuring out that it could play any PlayStation 1 game.</p>
+
+<p>I eventually found VGBA an emulator of Gameboy and Gameboy. I started playing Pokemon Red on it. That was fun and I think I
+followed that with Pokemon Blue. I think I caught all the legendary Pokemons including Mewto. That’s a different story
+for a different time.</p>
+
+<p><img loading="lazy" src="https://media.giphy.com/media/hytaU39LuyfS0/giphy.gif" alt="Pokemon!" /></p>
+
+<p>I eventually bought a Playstation 2, my computer was too slow to emulate it then. I think I had a computer running Intel Pentium 4
+at 1.6 Ghz and I got terrible frame rates with the PCSX2 emulator. In University I tried PCSX2 again as my PS2 wasn’t working
+and I really wanted to play Downhill Domination.</p>
+
+<h2 id="what-is-chip-8">What is CHIP-8?</h2>
+
+<p>CHIP-8 is an interpreted programming language that run on the CHIP-8 virtual machine. It’s a fairly simple system that can
+run games like PONG and Space Invaders.</p>
+
+<h2 id="why-chip-8">Why CHIP-8?</h2>
+
+<p>CHIP-8 looked like the Hello World! in the world of emulation. It is a fairly simple system with monochrome graphics and
+only one sound. It has 16 8 bit registers, 16 bit program counter, 8 bit delay timer, 8 bit sound timer and 4k of memory.
+If you want to write an emulator for CHIP-8 I’d highly recommend the following <a href="http://devernay.free.fr/hacks/chip8/C8TECH10.HTM#1nnn">manual</a>
+and the Wikipedia <a href="https://en.wikipedia.org/wiki/CHIP-8">article</a>.</p>
+
+<p>If you want further help then you can have a peep at this <a href="http://multigesture.net/articles/how-to-write-an-emulator-chip-8-interpreter/">article</a>.</p>
+
+<h2 id="how-do-i-do-it">How do I do it?</h2>
+
+<p>This is how the chip-8 roughly works.</p>
+
+<pre><code class="language-go">
+func emulateCycle() {
+  // fetch opcode
+  // decode opcode
+  // execute opcode
+}
+
+func Run() {
+  for true {
+    emulateCycle()
+    
+    renderGraphics()
+    
+    handleKeyPress()
+  }
+}
+</code></pre>
+
+<p>For the CPU to work you’ll have to implement about 35 instructions though only 34 them are needed in modern interpreters.</p>
+
+<h2 id="what-did-you-write-the-emulator-in">What did you write the emulator in?</h2>
+
+<p><img loading="lazy" src="https://ih0.redbubble.net/image.377846317.0222/flat,900x900,070,f.jpg" alt="Golang" /></p>
+
+<p>I wrote the emulator in Go, primarily because I wanted to learn the language. I didn’t use any of the concurrency related
+features like channels or goroutines. Using Golang allowed me to be conscious about the size of every register that I 
+created as Golang doesn’t support implicit typecasting. Another feature that I loved about the language was the
+out of the box support for testing.</p>
+
+<p>I had a chat with a friend who pointed out some resources to improve your Golang abilities.</p>
+
+<ul>
+  <li><a href="https://github.com/golang/go/wiki/CodeReviewComments">Go Lang Code Review Comments</a></li>
+  <li><a href="https://golang.org/doc/effective_go.html">Effective Go</a></li>
+</ul>
+
+<p>I haven’t found time to read any of this yet, I hope to soon.</p>
+
+<p>Update: For graphics/keyboard/sound I am using this library called <a href="https://github.com/hajimehoshi/ebiten">Ebiten</a>. I just had a pull request from the author of the library helping improve the performance of the emulaotr.</p>
+
+<h2 id="is-the-emulation-perfect">Is the emulation perfect?</h2>
+
+<p>At the time of writing I figured out that there is some bug while running Invaders on the emulator as my implementation
+of the instruction <code>0xFx0A</code> is buggy. I need to work on it.</p>
+
+<h2 id="show-me-the-code">Show Me The Code</h2>
+
+<p>You can find the code on my Github <a href="https://github.com/h4ck3rk3y/go-8">here</a></p>
+
+</article>
+<p class="back"><a href="/archive/">Back to the archive</a></p>
+
+</main>
+</div>
+</body>
+</html>

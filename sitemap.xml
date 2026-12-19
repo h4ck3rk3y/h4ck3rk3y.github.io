@@ -1,56 +1,87 @@
----
-layout: null
-sitemap:
-  exclude: true
----
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  {% for post in site.posts %}
-    {% unless post.published == false %}
-    <url>
-      <loc>{{ site.url }}{{ post.url }}</loc>
-      {% if post.sitemap.lastmod %}
-        <lastmod>{{ post.sitemap.lastmod | date: "%Y-%m-%d" }}</lastmod>
-      {% elsif post.date %}
-        <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
-      {% else %}
-        <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-      {% endif %}
-      {% if post.sitemap.changefreq %}
-        <changefreq>{{ post.sitemap.changefreq }}</changefreq>
-      {% else %}
-        <changefreq>monthly</changefreq>
-      {% endif %}
-      {% if post.sitemap.priority %}
-        <priority>{{ post.sitemap.priority }}</priority>
-      {% else %}
-        <priority>0.5</priority>
-      {% endif %}
-    </url>
-    {% endunless %}
-  {% endfor %}
-  {% for page in site.pages %}
-    {% unless page.sitemap.exclude %}
-    <url>
-      <loc>{{ site.url }}{{ page.url | remove: "index.html" }}</loc>
-      {% if page.sitemap.lastmod %}
-        <lastmod>{{ page.sitemap.lastmod | date: "%Y-%m-%d" }}</lastmod>
-      {% elsif page.date %}
-        <lastmod>{{ page.date | date_to_xmlschema }}</lastmod>
-      {% else %}
-        <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
-      {% endif %}
-      {% if page.sitemap.changefreq %}
-        <changefreq>{{ page.sitemap.changefreq }}</changefreq>
-      {% else %}
-        <changefreq>monthly</changefreq>
-      {% endif %}
-      {% if page.sitemap.priority %}
-        <priority>{{ page.sitemap.priority }}</priority>
-      {% else %}
-        <priority>0.3</priority>
-      {% endif %}
-    </url>
-    {% endunless %}
-  {% endfor %}
+<url><loc>https://gyani.net/</loc></url>
+<url><loc>https://gyani.net/archive/</loc></url>
+<url><loc>https://gyani.net/about/</loc></url>
+<url><loc>https://gyani.net/projects/</loc></url>
+<url><loc>https://gyani.net/ideas/</loc></url>
+<url><loc>https://gyani.net/blog/april-2026/</loc></url>
+<url><loc>https://gyani.net/blog/march-2026/</loc></url>
+<url><loc>https://gyani.net/blog/february-2026/</loc></url>
+<url><loc>https://gyani.net/blog/january-2026/</loc></url>
+<url><loc>https://gyani.net/blog/california/</loc></url>
+<url><loc>https://gyani.net/blog/july-2023/</loc></url>
+<url><loc>https://gyani.net/blog/boredom-is-a-privilege/</loc></url>
+<url><loc>https://gyani.net/blog/june-2023/</loc></url>
+<url><loc>https://gyani.net/blog/april-may/</loc></url>
+<url><loc>https://gyani.net/blog/march/</loc></url>
+<url><loc>https://gyani.net/blog/i-am-back/</loc></url>
+<url><loc>https://gyani.net/blog/i-am-getting-fat-again/</loc></url>
+<url><loc>https://gyani.net/blog/2021/</loc></url>
+<url><loc>https://gyani.net/blog/october/</loc></url>
+<url><loc>https://gyani.net/blog/september/</loc></url>
+<url><loc>https://gyani.net/blog/august/</loc></url>
+<url><loc>https://gyani.net/blog/july/</loc></url>
+<url><loc>https://gyani.net/blog/june/</loc></url>
+<url><loc>https://gyani.net/blog/weight-loss-weight-gain/</loc></url>
+<url><loc>https://gyani.net/blog/may/</loc></url>
+<url><loc>https://gyani.net/blog/april/</loc></url>
+<url><loc>https://gyani.net/blog/march-2021/</loc></url>
+<url><loc>https://gyani.net/blog/february/</loc></url>
+<url><loc>https://gyani.net/blog/january/</loc></url>
+<url><loc>https://gyani.net/blog/december/</loc></url>
+<url><loc>https://gyani.net/blog/november/</loc></url>
+<url><loc>https://gyani.net/blog/this-month-was-shit/</loc></url>
+<url><loc>https://gyani.net/blog/september-2020/</loc></url>
+<url><loc>https://gyani.net/blog/college-placements-india/</loc></url>
+<url><loc>https://gyani.net/blog/august-2020/</loc></url>
+<url><loc>https://gyani.net/blog/july-2020/</loc></url>
+<url><loc>https://gyani.net/blog/june-2020/</loc></url>
+<url><loc>https://gyani.net/blog/may-checkin/</loc></url>
+<url><loc>https://gyani.net/blog/may-2020/</loc></url>
+<url><loc>https://gyani.net/blog/life-in-the-time-of-corona/</loc></url>
+<url><loc>https://gyani.net/blog/april-2020/</loc></url>
+<url><loc>https://gyani.net/blog/mid-march-update/</loc></url>
+<url><loc>https://gyani.net/blog/marchy-2020/</loc></url>
+<url><loc>https://gyani.net/blog/early-success/</loc></url>
+<url><loc>https://gyani.net/blog/february-2020/</loc></url>
+<url><loc>https://gyani.net/blog/its-here/</loc></url>
+<url><loc>https://gyani.net/blog/whats-been-up/</loc></url>
+<url><loc>https://gyani.net/blog/call-to-action/</loc></url>
+<url><loc>https://gyani.net/blog/distributed-systems/</loc></url>
+<url><loc>https://gyani.net/blog/chip-8/</loc></url>
+<url><loc>https://gyani.net/blog/planning-travel/</loc></url>
+<url><loc>https://gyani.net/blog/keeping-it-alive/</loc></url>
+<url><loc>https://gyani.net/blog/buskers-in-london/</loc></url>
+<url><loc>https://gyani.net/blog/musings/</loc></url>
+<url><loc>https://gyani.net/blog/and-another-weekend-goes-by/</loc></url>
+<url><loc>https://gyani.net/blog/a-pragmatic-summary/</loc></url>
+<url><loc>https://gyani.net/blog/Are-you-an-athlete/</loc></url>
+<url><loc>https://gyani.net/blog/products/</loc></url>
+<url><loc>https://gyani.net/blog/all-ways-cut-the-scope/</loc></url>
+<url><loc>https://gyani.net/blog/how-to-version-software/</loc></url>
+<url><loc>https://gyani.net/blog/growth/</loc></url>
+<url><loc>https://gyani.net/blog/spec-driven-development/</loc></url>
+<url><loc>https://gyani.net/blog/internship-at-go-jek/</loc></url>
+<url><loc>https://gyani.net/blog/3-months-in-singapore/</loc></url>
+<url><loc>https://gyani.net/blog/bring-it-on-2017/</loc></url>
+<url><loc>https://gyani.net/blog/shuffle-and-kill/</loc></url>
+<url><loc>https://gyani.net/blog/getting-started-with-nmap/</loc></url>
+<url><loc>https://gyani.net/blog/DC-Search-Stats/</loc></url>
+<url><loc>https://gyani.net/blog/Dharamshala/</loc></url>
+<url><loc>https://gyani.net/blog/kathmandu/</loc></url>
+<url><loc>https://gyani.net/blog/toptal/</loc></url>
+<url><loc>https://gyani.net/blog/greece/</loc></url>
+<url><loc>https://gyani.net/blog/trump-cat/</loc></url>
+<url><loc>https://gyani.net/blog/our-first-bot/</loc></url>
+<url><loc>https://gyani.net/blog/essential-skills/</loc></url>
+<url><loc>https://gyani.net/blog/kos/</loc></url>
+<url><loc>https://gyani.net/blog/greece-trip/</loc></url>
+<url><loc>https://gyani.net/blog/a-toy-compiler/</loc></url>
+<url><loc>https://gyani.net/blog/my-trip-to-kuang-si/</loc></url>
+<url><loc>https://gyani.net/blog/thousand-dollar-challenge/</loc></url>
+<url><loc>https://gyani.net/blog/actually-indiahacks/</loc></url>
+<url><loc>https://gyani.net/blog/indiahacks/</loc></url>
+<url><loc>https://gyani.net/blog/once-upon-a-time-vietnam/</loc></url>
+<url><loc>https://gyani.net/blog/from-tumblr-to-jekyll/</loc></url>
 </urlset>
