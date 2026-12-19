@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrumpCat | Gyanendra Mishra</title>
+<meta name="description" content="lets take Trump off the Internet">
+<meta name="author" content="Gyanendra Mishra">
+<meta property="og:title" content="TrumpCat">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gyani.net/blog/trump-cat/">
+<meta property="og:image" content="http://gyani.net/img/blog/trump.png">
+<link rel="canonical" href="https://gyani.net/blog/trump-cat/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+<nav class="site"><a href="/">Gyanendra Mishra</a> <a href="/archive/">Archive</a></nav>
+<main>
+<article>
+<p class="note"><time datetime="2016-07-01">1 July 2016</time></p>
+<h1>TrumpCat</h1>
+<p class="subtitle">lets take Trump off the Internet</p>
+<p>After being inspired by Drumpfinator and being disgusted by Donald Trump, I decided to build an extension that replaces images of Donald Trump with Cats</p>
+
+<h2 id="trumpcat-10">TrumpCat 1.0</h2>
+
+<p>TrumpCat 1.0 used two APIs, <a href="https://placekitten.com">PlaceKitten</a> and <strong>AlchemyVision</strong>. Whenever a page loaded the extension would go through images on the page, the extension
+attached a MutationObserver to the page to take care of new images. The problem with AlchemyVision was that it only offered 150 calls a day. So I decided to get use an in-house classifier.</p>
+
+<h2 id="trumpcat-15">TrumpCat 1.5</h2>
+
+<p>The current TrumpCat uses a classifier written by my friend <a href="https://shubh24.github.io"><strong>@shubh24</strong></a>. It works great but is a bit intense on my tiny EC2 instance so
+the server at times returns a 500 response. Rest of the API is also a hack and so
+can’t expect anything better.</p>
+
+<p><img loading="lazy" src="/img/trump.png" alt="TrumpCat in action" /></p>
+
+<p>Download TrumpCat form <a href="https://chrome.google.com/webstore/detail/trumpcat/hfajcdnolhbfcbcfkjkppgjlmfidpnnd">Chrome</a>.</p>
+
+</article>
+<p class="back"><a href="/archive/">Back to the archive</a></p>
+
+</main>
+</div>
+</body>
+</html>

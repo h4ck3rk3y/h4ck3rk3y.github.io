@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec Driven Development | Gyanendra Mishra</title>
+<meta name="description" content="write specifications not tests">
+<meta name="author" content="Gyanendra Mishra">
+<meta property="og:title" content="Spec Driven Development">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gyani.net/blog/spec-driven-development/">
+<meta property="og:image" content="https://gyani.net/img/blog/go-jek.png">
+<link rel="canonical" href="https://gyani.net/blog/spec-driven-development/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+<nav class="site"><a href="/">Gyanendra Mishra</a> <a href="/archive/">Archive</a></nav>
+<main>
+<article>
+<p class="note"><time datetime="2017-07-07">7 July 2017</time></p>
+<h1>Spec Driven Development</h1>
+<p class="subtitle">write specifications not tests</p>
+<p>Day 3 of the boot-camp concluded today. We had our first exercise on <del>Test</del> Spec Driven Development. At Go-Jek we don’t write tests, we write specifications.</p>
+
+<p>So we spent close to 7 hours today working on a very simple problem. Why did we take so long? We were trying and failing to do Spec Driven Development.</p>
+
+<p>In our first show case my pair violaed a lot of ettiquettes mentioned in the previous list. Had horrible code. Horrible code can’t be excused.</p>
+
+<p>You say you shipped horrible code because you have a deadline. Well who told you to that horrible code was expressible.</p>
+
+<h2 id="what-is-a-specification">What is a specification?</h2>
+
+<p>A specification defines what your code should do while not caring about how it does it.</p>
+
+<h2 id="what-is-an-assertion">What is an assertion?</h2>
+
+<p>An assertion in your <em>test</em> is a contract that should be followed by the code that you write.</p>
+
+<h2 id="so-i-write-code-and-then-i-write-specifications-right">So I write code and then I write specifications, right?</h2>
+
+<p>No. You write specifications first. You need to know what your code should do before you decide how it does it. If you have read yesterdays post, then you must realize that writing specifications first allows you to transfer some of the work that your brain does to the computer. Writing tests allows you to think clearly.</p>
+
+<p>Even today when we were writing specs first, we were at fault as we had already written the code of the function that passes the test in our mind. The idea is that you should think in terms of specifications.</p>
+
+<h2 id="ohkay-how-do-i-write-specs">Ohkay, how do I write specs?</h2>
+
+<ul>
+  <li>Create a blank test function</li>
+  <li>Write an assertion that fails</li>
+  <li>Initialize whatever variables that your assertion requires</li>
+  <li>Name the test according to what your assertion does</li>
+</ul>
+
+<h2 id="so-how-much-code-should-i-write-now">So, how much code should I write now?</h2>
+
+<p><strong>Just enough</strong> to make your specifications pass. And not more. This allows you to break your program into discrete steps. Writing the smallest possible amount of functionalities allows you to have a broad set of specifications.</p>
+
+<h2 id="can-you-sum-it-up-for-me">Can you sum it up for me?</h2>
+
+<ul>
+  <li>Write specifications that fail, it might even be a compilation failure. That’s fine.</li>
+  <li>Write enough code that passes the test</li>
+  <li>Commit</li>
+  <li>Refactor and Commit</li>
+  <li>Repeat</li>
+</ul>
+
+<h2 id="sounds-good-does-it-scale">Sounds good, does it scale?</h2>
+
+<p>I don’t know. I have read a lot of discussion against TDD on hackernews. Developers argue that TDD doesn’t scale.</p>
+
+<ul>
+  <li><a href="https://blogs.msdn.microsoft.com/ericgu/2017/06/22/notdd/">A recent post</a> on Microsfot Developers Network by Eric Gunnerson</li>
+  <li><a href="https://news.ycombinator.com/item?id=12924173">Discussion on Hacker News about why TDD fails for them</a></li>
+</ul>
+
+<p>People are on different spectrums. Some say that unit testing works fine, it doesn’t matter if you write the test before or after. Some argue that TDD didn’t fail because of engineering reasons but economic reasons. It’s too slow to develop code they say. Well for the next few days we are working on very small projects, why not follow TDD?</p>
+
+<p>The coach gives examples of how they built one of the first cloud storage systems for Rack Space which only crashed about twice in production and all this was possible only because of TDD.</p>
+
+</article>
+<p class="back"><a href="/archive/">Back to the archive</a></p>
+
+</main>
+</div>
+</body>
+</html>

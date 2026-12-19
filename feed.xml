@@ -1,36 +1,149 @@
----
-layout: null
-sitemap:
-  exclude: true
----
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>{{ site.title | xml_escape }}</title>
-    <description>{{ site.description | xml_escape }}</description>
-    <link>{{ site.url }}</link>
-    <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml" />
-    {% for post in site.posts limit:20 %}
-      <item>
-        <title>{{ post.title | xml_escape }}</title>
-		<description>
-		  {% if post.subtitle %}{{ post.subtitle | xml_escape }} - {% endif %}
-		  {{ post.content | strip_html | xml_escape | truncatewords: 50 }}
-		</description>
-        <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
-        <link>{{ site.url }}{{ post.url }}</link>
-        <guid isPermaLink="true">{{ site.url }}{{ post.url }}</guid>
-		{% if post.tags %}
-		  {% for tag in post.tags %}
-		    <category>{{ tag | xml_escape }}</category>
-		  {% endfor %}
-		{% endif %}
-		{% if post.categories %}
-		  {% for tag in post.categories %}
-		    <category>{{ tag | xml_escape }}</category>
-		  {% endfor %}
-		{% endif %}
-      </item>
-    {% endfor %}
-  </channel>
+<channel>
+<title>Gyanendra Mishra</title>
+<description>Archived posts from gyani.net</description>
+<link>https://gyani.net</link>
+<atom:link href="https://gyani.net/feed.xml" rel="self" type="application/rss+xml" />
+<item>
+  <title>April 2026</title>
+  <description>Four months in a row. The writing streak continues even when the results don’t. March Reflection Running - 100km+. Goal met. This one is becoming automatic. No trips, no excuses, and the kilometers came through. Reading - Didn’t finish a book. The goal was to finish Meditations. Didn’t happen. Fail.</description>
+  <pubDate>Wed, 01 Apr 2026 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/april-2026/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/april-2026/</guid>
+</item>
+<item>
+  <title>March 2026</title>
+  <description>Three months in a row. The writing is still happening. Everything else, not so much. February Reflection Was away for a week celebrating Shubhankar’s wedding. Had a great time, but it broke the momentum completely. One week off turned into a rough month. Running - 55km. The goal was 100km</description>
+  <pubDate>Sun, 01 Mar 2026 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/march-2026/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/march-2026/</guid>
+</item>
+<item>
+  <title>February 2026</title>
+  <description>Still here. Two months in a row. The writing muscle is slowly coming back. January Reflection Running - Hit 100km. Goal met. The consistency was there, and it felt good to be moving again. Not fast, not pretty, but the kilometers added up. Reading - Finished two books. Goal met.</description>
+  <pubDate>Sun, 01 Feb 2026 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/february-2026/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/february-2026/</guid>
+</item>
+<item>
+  <title>January 2026</title>
+  <description>I’m back. It’s been over a year since I last wrote here—a brief California post in September 2024, and before that, July 2023. The writing muscle has atrophied. 2023 and early 2024 were active. Not consistent, but I was doing things. The running was there, I ran my first full</description>
+  <pubDate>Thu, 01 Jan 2026 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/january-2026/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/january-2026/</guid>
+</item>
+<item>
+  <title>Exploration</title>
+  <description>Alright so I left my job two weeks ago. 22nd of August was my last day at Kurtosis. Its been a little over two weeks and I have decided to start writing on this blog again. I want to write about my learnings and any experiences I have had in</description>
+  <pubDate>Sun, 08 Sep 2024 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/california/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/california/</guid>
+</item>
+<item>
+  <title>July</title>
+  <description>Review of June Running - Instead of running 10k every other day in Gurgaon; I ran 5k every day as I could run only around the society and that got boring too quickly. Still got the miles. While in London my running was semi regular. As promissed I did run</description>
+  <pubDate>Thu, 06 Jul 2023 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/july-2023/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/july-2023/</guid>
+</item>
+<item>
+  <title>Boredom is a privilege</title>
+  <description>Yeah this isn’t the monthly post. The monthly post will be here tomorrow. It’s 3:03 am; I woke up. I am reflecting. Some ideas come to mind - Boredom is a privilege - I can afford to be bored. Boredom shows that I am financially stable enough to not worry</description>
+  <pubDate>Wed, 05 Jul 2023 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/boredom-is-a-privilege/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/boredom-is-a-privilege/</guid>
+</item>
+<item>
+  <title>June</title>
+  <description>Review of May Running - I wanted to run 2 half marathons(or adjacent) a week from the 13th of May. 20k on the 13th, 21k on the 17th of May, 21k on the 20th of May, 17k on the 24th of May, 21k on the 27th of May and finally</description>
+  <pubDate>Sat, 03 Jun 2023 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/june-2023/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/june-2023/</guid>
+</item>
+<item>
+  <title>April and May</title>
+  <description>I thank Siddharth Jain for nudging me to write this post. Accountability matters. Review of March Running - I did run the half marathon in 1h 45m, I’d call it a success. I didn’t run as much as I would have liked but the half marathon was great. I’d call</description>
+  <pubDate>Sat, 13 May 2023 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/april-may/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/april-may/</guid>
+</item>
+<item>
+  <title>March</title>
+  <description>Review Running - Wanted to run 150km; and I ran a little over 150km ✅ Weight - I wanted to weigh 66 but I only got to 66.65 ❌ Lifting - I did Stronglifts as often as the app recommended and a trial session at a gym ✅ Reading -</description>
+  <pubDate>Wed, 01 Mar 2023 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/march/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/march/</guid>
+</item>
+<item>
+  <title>I am back</title>
+  <description>This is going to be a short post. I haven’t blogged in a year. My last blogpost was about gaining wait and what I wanted to do about it but I have gained a bit since. In April I left my job and New York and set out travel. I</description>
+  <pubDate>Sun, 05 Feb 2023 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/i-am-back/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/i-am-back/</guid>
+</item>
+<item>
+  <title>I&#39;m getting fat again</title>
+  <description>Yesterday involved almost no exercise, a trip to Chick Fil A to get a Spicy Chicken Sandwich Meal with large Fries and a Lemonade, three high calorie drinks, 10 pieces of dumplings and another trip to Chick Fil A to get the Chicken Sandwich with medium fries and a chocolate</description>
+  <pubDate>Tue, 01 Feb 2022 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/i-am-getting-fat-again/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/i-am-getting-fat-again/</guid>
+</item>
+<item>
+  <title>2021</title>
+  <description>Ok, 2021 ended. I realized I didn’t blog in November or December. Wonder what happened. I think I didn’t do very well in October on any of these goals and the last two months got busy. Anyhow, lets reflect Retrospective October Running : I don’t think I finished the running</description>
+  <pubDate>Sun, 02 Jan 2022 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/2021/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/2021/</guid>
+</item>
+<item>
+  <title>October</title>
+  <description>Ok, September is here. 4 more months left. I know I am writing this on the 5th of the month. The last few days have been busy! Retrospective Running : I wanted to be at 1496 at the end of the month. I am at 1500. ✅ Reading : I</description>
+  <pubDate>Sat, 09 Oct 2021 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/october/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/october/</guid>
+</item>
+<item>
+  <title>September</title>
+  <description>Ok, September is here. 4 more months left. I know I am writing this on the 5th of the month. The last few days have been busy! Retrospective Running : I wanted to run 180k, I ran 182k. ✅ Reading : I wanted to read “Red Mars”, I ended up</description>
+  <pubDate>Wed, 01 Sep 2021 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/september/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/september/</guid>
+</item>
+<item>
+  <title>August</title>
+  <description>Okay August is here, 5 months left. This is where the weight story turns around I hope. Retrospective Running: I wanted to run 150k I ran 150k. ✅ Reading: I wanted to finish 4 parts of Musashi, I did. I also finished Project Hail Mary by Andy Weir. ✅ Weight:</description>
+  <pubDate>Sun, 01 Aug 2021 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/august/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/august/</guid>
+</item>
+<item>
+  <title>July</title>
+  <description>This is going to be really brief. I am writing this from Istanbul. Retrospective Running: I wanted to run 167k I ran 167.1k. I am at 1014k for the year. ✅ Reading: I read two parts of Musashi and The Bitcoin Standard. ✅ Weight: I was supposed to be down</description>
+  <pubDate>Wed, 30 Jun 2021 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/july/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/july/</guid>
+</item>
+<item>
+  <title>June</title>
+  <description>This is going to be a brief post. Kinda sleepy, don’t feel like typing a lot. Will just summarize the month and set out some goals. Retrospective Running: I wanted to run 172k minimum, and 200k ideally. I ran 201k, I was supposed to get a game at 200k. I</description>
+  <pubDate>Mon, 31 May 2021 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/june/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/june/</guid>
+</item>
+<item>
+  <title>Weight Loss, Weight Gain</title>
+  <description>I have to write this blog post. I have strayed off the path. I want to get back on the path by the time I am done writing this post and create some accountability. The Problem If you have been following this blog in the last year you must have</description>
+  <pubDate>Sat, 08 May 2021 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/weight-loss-weight-gain/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/weight-loss-weight-gain/</guid>
+</item>
+<item>
+  <title>May</title>
+  <description>This month was full of ups and downs. The ups were bad, weight went up. The downs were bad too but got some reading done &amp; some running done. At the end of the month I started meditating again. Retrospective Running: I wanted to run 167k, I ran 170k. I</description>
+  <pubDate>Sat, 01 May 2021 00:00:00 -0000</pubDate>
+  <link>https://gyani.net/blog/may/</link>
+  <guid isPermaLink="true">https://gyani.net/blog/may/</guid>
+</item>
+</channel>
 </rss>

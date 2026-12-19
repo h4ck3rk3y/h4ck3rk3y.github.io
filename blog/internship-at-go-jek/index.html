@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internship at Go-Jek! | Gyanendra Mishra</title>
+<meta name="description" content="an extremely brutal boot camp">
+<meta name="author" content="Gyanendra Mishra">
+<meta property="og:title" content="Internship at Go-Jek!">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gyani.net/blog/internship-at-go-jek/">
+<meta property="og:image" content="https://gyani.net/img/blog/go-jek.png">
+<link rel="canonical" href="https://gyani.net/blog/internship-at-go-jek/">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+<nav class="site"><a href="/">Gyanendra Mishra</a> <a href="/archive/">Archive</a></nav>
+<main>
+<article>
+<p class="note"><time datetime="2017-07-06">6 July 2017</time></p>
+<h1>Internship at Go-Jek!</h1>
+<p class="subtitle">an extremely brutal boot camp</p>
+<p>Between my previous internship and my permanent job I had a few months so I decided to make myself useful and do an Internship. I wanted to feel how a start up feels like and <strong>Go-Jek</strong> seemed perfect.</p>
+
+<p>Go-Jek is Indonesia’s first Unicorn and provides every service once could think of from movie tickets, cab rides, scooter rides to transportation of goods all through one app. They grew 900x in he past 18 months. The growth is phenomenal.</p>
+
+<p>My mentors decided that the boot-camp they were conducting for fresh grads would help me learn the most. After two days of the boot-camp, I agree with them.</p>
+
+<p>The coach at the boot camp Sidu is also the Director of Engineering at Go-Jek. He is exceptional, speaks brilliantly and is very clear about what he speaks.</p>
+
+<p>So what did I learn in the past two days? <strong>A lot</strong>.</p>
+
+<p><img loading="lazy" src="/img/blog/jim_carrey.gif" alt="Jim Carrey Banging the Keyboard" /></p>
+
+<p>The past two days has been a lecture on best practices in coding, thinking and speaking. I think the coach gets this from his time at ThoughtWorks, the front runners of the Agile movement.</p>
+
+<h2 id="communication">Communication</h2>
+
+<p>A lot has been discussed on how arguments work and how people fall prey to logical fallacies like Argumentum ad populum and how Reductio ad absurdum can be often used to find incorrect arguments.</p>
+
+<p>The coach also stresses on how your arguments should be logically consistent and empirically adequate and how communication is a slippery slope. He stresses on how different labels mean different things to different people and in every conversation one should define their labels and the listener should rephrase to ensure that they a</p>
+
+<p>Couple of other pointers</p>
+
+<ul>
+  <li>You don’t have to win every argument, you have to be right.</li>
+  <li>You have to right but be polite about it.</li>
+  <li>You have to be polite but not stop being right.</li>
+  <li>Empathy takes you a long way, listen to what the other has to say. Think how they might be thinking.</li>
+  <li>An argument that leads to no learning is useless.</li>
+  <li>Avoid circular logic</li>
+  <li>Avoid using terms in their own definitions</li>
+</ul>
+
+<h3 id="coding">Coding</h3>
+
+<p>A lot has been said in the past 2 days that University Education simply misses.A lot of these things are tough to find if you are learning to program on your own.</p>
+
+<p>Earlier this year I was introduced to the book <em>Clean Code: A Handbook of Agile Software Craftsmanship written by Robert Cecil Martin</em>, by <a href="https://www.linkedin.com/in/zagonmihaly/">Mihaly Zagon</a> a programmer at Prezi in a feedback session after an interview. During the boot-camp we are being taught how to follow every word of it and more.</p>
+
+<h3 id="non-negotiable-etiquettes">Non Negotiable Etiquettes</h3>
+
+<p>We have been given a list of non-negotiable etiquettes that can’t be ignored. If ignored, whatever code(the entire directory) was written till that moment will be deleted. To summarize them:</p>
+
+<ul>
+  <li>Consistent indentation</li>
+  <li>Spaces, no tabs. Yes we can fight over this. Reason given is that different IDEs define tabs differently. Reach consensus in your group.</li>
+  <li>New Lines at the End of File. Git can be annoying.</li>
+  <li>Follow conventions for naming</li>
+  <li>Follow conventions for project structures</li>
+  <li>No unused code, that includes comments
+    <ul>
+      <li>Code Updates, Comment Rots</li>
+      <li>Code is the Single Source of Truth. Why create ambiguity?</li>
+      <li>Comments mean that your code isn’t expressive enough</li>
+      <li>Comments are an excuse for bad code</li>
+    </ul>
+  </li>
+  <li>Run time environment and IDE environment should be consistent</li>
+  <li>Use .gitignore</li>
+  <li>Ensure that there is always a README.md that helps get new devs up and running.</li>
+</ul>
+
+<p><img loading="lazy" src="/img/blog/delete.gif" alt="rm -rf everything" /></p>
+
+<h3 id="branching-is-bad">Branching is Bad</h3>
+
+<p>At the beginning of the session we were told that we will be given a lot of knowledge that might be contrary to the what you might expect, one of them was that <strong>branching</strong> is <strong>bad</strong>. This was mind blowing. This following arguments were given against branching:</p>
+
+<ul>
+  <li>Branching is an excuse for bad code</li>
+  <li>Branching hampers continuous integration</li>
+  <li>Code should always build and pass tests.
+    <ul>
+      <li>If it does then why branch?</li>
+      <li>If it doesn’t then you are writing bad code.</li>
+      <li>Why are you writing bad code?</li>
+    </ul>
+  </li>
+  <li>You don’t want to be the guy handling multiple merges from different branches</li>
+  <li>Master based development is faster and less error prone</li>
+</ul>
+
+<p><img loading="lazy" src="/img/blog/kramer.gif" alt="mind blown" /></p>
+
+<h3 id="express-intent">Express Intent</h3>
+
+<p>I can’t stress this enough. Your code and your git log should express intent. If it isn’t then you aren’t proud of your work. If you aren’t proud of your work then why work at all? Code should read like a poetry, a poem that one understands automatically and is beautiful. This can be achieved in a lot of ways, some of them are expressive function names, functions instead of long if conditions and no magic numbers. You should make your code as expressive as possible.</p>
+
+<p><img loading="lazy" src="/img/blog/keating.gif" alt="Robin Williams, Dead Poets Society" /></p>
+
+<h3 id="yagni">YAGNI</h3>
+
+<p>You aren’t going to need it. Only write code that you are going to need immediately. Designing
+for the future is risky and should be avoided whenever possible. Never design for a hypothetical future. Your design will be based on assumptions. What do we know about assumptions? That they are wrong, always wrong. Well, mostly</p>
+
+<p><img loading="lazy" src="/img/blog/wrong.gif" alt="Wrong, by Donald J Trump" /></p>
+
+<h3 id="tell-dont-ask">Tell Don’t Ask</h3>
+
+<p>You should ask an object to do what you want instead of asking for things and doing things on the object based on the information supplied. A real world example. Imagine you want to ask
+someone for the time. What do you do?</p>
+
+<ul>
+  <li>You hold his hand. You take it near your eyes. You read the time</li>
+  <li>You tell him “Hey, please tell me the time”
+    <ul>
+      <li>He uses his phone</li>
+      <li>He uses his watch</li>
+      <li>He calls his friend up</li>
+      <li>You don’t care how he tells you the time</li>
+    </ul>
+  </li>
+</ul>
+
+<p>The same thing applies to programming. No small talk.</p>
+
+<h3 id="inheritance-is-generally-a-bad-idea">Inheritance is generally a bad idea</h3>
+
+<p>It violates Open/Close Principle. It violates encapsulation, why should the derived class
+know about the base class?</p>
+
+<p>Especially multiple inheritance. Imagine you are cataloging animals and you create a new animal that inherits somethings from cats and something from dogs. Does this make sense? Yet we do this when we inherit from multiple sources.</p>
+
+<h3 id="no-programming-by-coincidence">No programming by coincidence</h3>
+
+<p>If it just works, it shouldn’t be committed. You should know why it exactly works and what makes it work. If you don’t know why something works in the dev environment how can you be sure it will continue working on production?</p>
+
+<p><img loading="lazy" src="/img/blog/coincidence.gif" alt="Sherlock" /></p>
+
+<h3 id="one-class-is-as-bad-as-no-class">One Class is As Bad As No Class</h3>
+
+<p>Remove the class definitions and break out into separate methods. What do you have?
+Nothing but procedural programming where class variables are global variables. Stop
+lying to yourself.</p>
+
+<h3 id="programming-is-about-abstraction">Programming is About Abstraction</h3>
+
+<p>What makes a programmer 10x? Abstraction. If humans were smart enough they wouldn’t be using
+computers, they would be running entire programs in their heads. Always abstract. Abstract as much as you can. Abstracting programs allows you to create small classes, with small methods which allow you to load the small part of your program in your brain without
+caring about what’s happening elsewhere.</p>
+
+<p>Abstract in the following manner:</p>
+
+<ul>
+  <li>Break down the problems to as small parts as possible</li>
+  <li>Ensure there is no overlap</li>
+  <li>These small parts should talk to each other via a contract.</li>
+  <li>Honor the contract everywhere in your code</li>
+</ul>
+
+<p><img loading="lazy" src="/img/blog/cyborg.gif" alt="Cyborg" /></p>
+
+<p>Sidu says, abstraction along with automated testing is the closest we are to being cyborgs. it might sound funny but what he means is that we can off load a lot of things to the computer and do what we do best think and innovate.</p>
+
+<h3 id="tests-are-specifications">Tests are specifications</h3>
+
+<p>Tests are important. They are the most important parts of your program. A program without tests is like a program without specifications. Tests specify what your program does and ensures it does exactly that after every build. Tests allow you to develop faster and without branching.</p>
+
+<p>Always follow TDD. From tomorrow not following TDD will result in our code being deleted.</p>
+
+<h4 id="how-to-tdd">How to TDD?</h4>
+
+<ul>
+  <li>Write test code to fail [RED]</li>
+  <li>Write code that passes the test code and not more [GREEN]</li>
+  <li>Commit and Push</li>
+  <li>Refactor, no refactoring specs though. Run Tests.</li>
+  <li>Commit</li>
+</ul>
+
+<p>That’s all I could recollect, better notes from tomorrow I guess.</p>
+
+<p>You’ll be seeing more of these fairly frequently as writing a blog post daily is one of the tasks of the boot-camp.</p>
+
+<p><img loading="lazy" src="/img/blog/pass.gif" alt="My Reaction When Tests Pass" /></p>
+
+<p>Everyones happy when tests pass</p>
+
+</article>
+<p class="back"><a href="/archive/">Back to the archive</a></p>
+
+</main>
+</div>
+</body>
+</html>
