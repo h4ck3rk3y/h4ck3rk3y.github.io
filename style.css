@@ -3,7 +3,7 @@
    right of it, and dates and section names written in the margin. */
 
 :root {
-  --paper: #f3ebd6;
+  --paper: #f8f4e9;
   --ink: #25211b;
   --faded: #6b6250;
   --blue: #26399a;
@@ -164,6 +164,24 @@ nav.site a:hover {
 
 .home h1 {
   margin-bottom: 2.2rem;
+}
+
+/* The photo sits in the margin, level with the name. Multiply lets the paper
+   show through the white of the print. */
+.portrait {
+  position: absolute;
+  left: calc(var(--margin) - 1rem - 6.5rem);
+  width: 6.5rem;
+  height: auto;
+  border-radius: 2px;
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-color-scheme: dark) {
+  .portrait {
+    mix-blend-mode: normal;
+    opacity: 0.9;
+  }
 }
 
 .home section {
@@ -343,6 +361,13 @@ main > section {
 
   nav.site {
     margin-bottom: 2.4rem;
+  }
+
+  .portrait {
+    position: static;
+    display: block;
+    width: 5rem;
+    margin-bottom: 1.2rem;
   }
 }
 

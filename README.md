@@ -3,7 +3,7 @@
 Plain HTML and one stylesheet, served by GitHub Pages with no build step
 (`.nojekyll` turns Jekyll off).
 
-- `index.html` is the home page.
+- `index.html` is the home page. `about/` is the longer version of it.
 - `style.css` styles every page.
 - `archive/` lists the posts from 2016 to 2026. Each one is a frozen page at
   `blog/<slug>/index.html`.
