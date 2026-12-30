@@ -23,7 +23,8 @@
   --soft: #51627b;
   --line: #d5dde7;
   --wash: #eef3f8;
-  --mid: #e3e9f0;
+  --rule: #e6ebf1;
+  --faint: 40%;
   --india: #1557c0;
   --china: #d4202a;
   --sign: #ffcb05;
@@ -40,7 +41,8 @@
     --soft: #a3b3c8;
     --line: #2a3b52;
     --wash: #17273c;
-    --mid: #2c3c52;
+    --rule: #213249;
+    --faint: 52%;
     --india: #5b9bff;
     --china: #f2555a;
   }
@@ -172,16 +174,10 @@ h2 {
 
 .ramp {
   width: 3.4rem;
-  height: 0.7rem;
+  height: 0.8rem;
   flex: none;
-}
-
-.ramp.in {
-  background: linear-gradient(90deg, #1557c0, #cfdaea);
-}
-
-.ramp.cn {
-  background: linear-gradient(90deg, #ecd3d6, #d4202a);
+  background: var(--c);
+  clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%);
 }
 
 /* ---- the map ---- */
@@ -279,7 +275,7 @@ main {
 .track {
   position: relative;
   height: 100%;
-  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+  background: linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat;
 }
 
 .track > * {
@@ -287,19 +283,30 @@ main {
   top: 50%;
 }
 
-.strip {
-  height: 58%;
+.ribbon {
+  left: 0;
+  width: 100%;
+  height: 66%;
+  max-height: 0.9rem; /* never taller than a dot and its ring */
   transform: translateY(-50%);
+}
+
+.ribbon path {
+  fill: color-mix(in srgb, var(--c) var(--faint), var(--ground));
+}
+
+.ribbon .strong path {
+  fill: var(--c);
 }
 
 .link {
   height: 2px;
   margin-top: -1px;
-  background: var(--ink);
+  background: var(--c);
 }
 
 .link.rest {
-  opacity: 0.35;
+  background: repeating-linear-gradient(90deg, var(--c) 0 3px, transparent 3px 6px);
 }
 
 .track .dot {

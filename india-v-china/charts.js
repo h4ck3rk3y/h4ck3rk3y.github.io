@@ -176,30 +176,71 @@
     axis.appendChild(t);
   }
 
-  function shade(k) {
-    var pct = 14 + 86 * Math.pow(Math.min(1, Math.abs(Math.log2(k)) / 3), 0.8);
-    return "color-mix(in oklab," + (k > 1 ? "var(--india) " : "var(--china) ") + pct.toFixed(0) + "%,var(--mid))";
+  // One ribbon per row. Colour says who led and thickness says by how much, full at eight
+  // times. It pinches where the lead changed hands, and is strong between the two dots.
+  function ribbon(r) {
+    var runs = [], end = r.to || NOW;
+    for (var y = FROM; y < NOW; y++) {
+      var k = r.lead(y), last = runs[runs.length - 1];
+      if (k == null) continue;
+      if (!last || last.up !== k > 1) runs.push(last = { up: k > 1, from: y, v: [] });
+      last.v.push(Math.min(3, Math.abs(Math.log2(k))));
+    }
+    if (!runs.length || (runs.length === 1 && runs[0].v.length < 2)) return null;
+    var box = svg("svg", { viewBox: "0 -1 " + (TO - FROM) + " 2", preserveAspectRatio: "none", class: "ribbon" });
+    var paths = runs.map(function (run, n) {
+      var stop = run.from + run.v.length;
+      if (n === runs.length - 1 && r.to && r.to < stop) stop = r.to;
+      return { d: outline(run.from - FROM, stop - FROM, soften(soften(run.v)), n > 0, n < runs.length - 1), class: run.up ? "in" : "cn" };
+    });
+    paths.forEach(function (p) { svg("path", p, box); });
+    if (r.from && end > r.from) {
+      var x = r.from - FROM, w = end - r.from;
+      var strong = svg("svg", { x: x, y: -1, width: w, height: 2, viewBox: x + " -1 " + w + " 2", preserveAspectRatio: "none", class: "strong" }, box);
+      paths.forEach(function (p) { svg("path", p, strong); });
+    }
+    return box;
+  }
+
+  // Averages neighbours, but only inside one side's run, so a change of lead never moves.
+  function soften(v) {
+    return v.map(function (x, i) { return ((i ? v[i - 1] : x) + 2 * x + (i < v.length - 1 ? v[i + 1] : x)) / 4; });
+  }
+
+  // The top edge from a to z, then the same edge back underneath. Outer ends are
+  // rounded, and ends where the lead changed hands come to a point.
+  function outline(a, z, v, pinchA, pinchZ) {
+    var p = v.map(function (x, i) { return [a + i + 0.5, 0.14 + 0.86 * Math.pow(x / 3, 0.8)]; });
+    var n = p.length - 1, cap = 0.7;
+    p[0][0] = Math.min(a + (pinchA ? 0.5 : cap), z);
+    if (n && z - p[n][0] < 0.1) p[n][0] = z;
+    function half(side) {
+      var s = pinchA ? "L" + at(p[0]) : "C" + at([a, p[0][1] * 0.6]) + " " + at([a + cap * 0.4, p[0][1]]) + " " + at(p[0]);
+      for (var i = 0; i < n; i++) {
+        var b = p[i], c = p[i + 1], o = p[i - 1] || b, q = p[i + 2] || c;
+        s += "C" + at([b[0] + (c[0] - o[0]) / 6, b[1] + (c[1] - o[1]) / 6]) + " " + at([c[0] - (q[0] - b[0]) / 6, c[1] - (q[1] - b[1]) / 6]) + " " + at(c);
+      }
+      var e = p[n];
+      if (pinchZ) s += "L" + z + ",0";
+      else if (z > e[0]) s += "C" + at([e[0] + (z - e[0]) * 0.6, e[1]]) + " " + at([z, e[1] * 0.6]) + " " + z + ",0";
+      else s += "L" + z + ",0";
+      return s;
+      function at(xy) { return xy[0].toFixed(2) + "," + (side * Math.min(1, xy[1])).toFixed(3); }
+    }
+    return "M" + a + ",0" + half(-1) + "M" + a + ",0" + half(1);
   }
 
   ROWS.forEach(function (r) {
     var li = el("li", "row"), b = el("button"), track = el("span", "track"), lag = el("span", "lag", r.lag);
     b.type = "button"; b.tabIndex = -1;
-    if (r.key) {
-      var ys = [];
-      for (var y = FROM; y < NOW; y++) if (r.lead(y) != null) ys.push(y);
-      var a = ys[0], n = ys[ys.length - 1] + 1 - a, stops = ys.map(function (y) {
-        return shade(r.lead(y)) + " " + (100 * (y - a) / n).toFixed(2) + "% " + (100 * (y + 1 - a) / n).toFixed(2) + "%";
-      });
-      var strip = el("i", "strip");
-      strip.style.cssText = "left:" + pos(a) + "%;width:" + (pos(a + n) - pos(a)) + "%;background:linear-gradient(90deg," + stops.join(",") + ")";
-      track.appendChild(strip);
-    }
+    var band = r.key && ribbon(r);
+    if (band) track.appendChild(band);
     if (r.from) {
-      var end = r.to || NOW, lo = Math.min(r.from, end), link = el("i", "link");
+      var end = r.to || NOW, lo = Math.min(r.from, end), link = el("i", "link " + (r.to && r.to < r.from ? "in" : "cn"));
       link.style.cssText = "left:" + pos(lo) + "%;width:" + (pos(Math.max(r.from, end)) - pos(lo)) + "%";
       track.appendChild(link);
       if (r.plan) {
-        var rest = el("i", "link rest");
+        var rest = el("i", "link rest cn");
         rest.style.cssText = "left:" + pos(NOW) + "%;width:" + (pos(r.plan) - pos(NOW)) + "%";
         track.appendChild(rest);
       }
