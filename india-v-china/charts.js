@@ -5,6 +5,7 @@
 
   var S = window.SERIES, NS = "http://www.w3.org/2000/svg";
   var FROM = 1950, TO = 2030, NOW = 2027; // NOW is the end of 2026
+  var FLIP = 1991; // the middle of the years in which China took over
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---- helpers --------------------------------------------------------- */
@@ -61,7 +62,7 @@
   // plan: India's official date for something it has not done yet.
   var ROWS = [
     { id: "income", topic: 1, name: "Income per person", title: "Income per person", sub: "GDP per person, current US dollars at market exchange rates", key: "income", f: F.usd, pace: 1,
-      note: "They were neck and neck for thirty years, and in 1990 India was slightly ahead. China opened its economy in 1978 and India in 1991. Money goes further in India. Adjusted for that, the figures are $10,105 and $25,067 and the gap is 15 years." },
+      note: "In 1991 India nearly ran out of foreign currency and devalued the rupee by about 18%, so its income in dollars fell. China had been opening up since 1978 and kept climbing. With inflation taken out, the lines cross earlier, in 1979. Adjusted for local prices, the figures are $10,105 and $25,067 and the gap is 15 years." },
     { id: "exports", topic: 1, name: "Goods exports", title: "Goods exports", sub: "Billions of current US dollars", key: "exports", f: F.bn, pace: 1,
       note: "Neither country sold much to the world in 1980. China joined the World Trade Organization at the end of 2001, and its exports are now more than eight times India's." },
     { id: "it", topic: 1, name: "IT exports", title: "Software and IT exports", sub: "Billions of current US dollars", key: "it", f: F.bn,
@@ -151,12 +152,19 @@
       r.match = years(r.C).filter(function (y) { return r.rank ? r.C[y] <= v : r.C[y] >= v; })[0];
       r.from = r.match + 0.5; r.to = r.iy + 0.5; r.gap = r.iy - r.match;
     }
+    // The year the lead changed hands for good, if both have held it.
+    if (r.key) {
+      var led = years(r.fi).filter(function (y) { return r.lead(y) != null; }), now = r.lead(led[led.length - 1]) > 1;
+      for (var n = led.length - 1; n >= 0 && r.lead(led[n]) > 1 === now; n--) r.flip = led[n];
+      if (n < 0) r.flip = null;
+    }
     r.behind = r.gap > 0;
     r.lag = r.noyears ? "not yet" : r.behind ? r.gap + (r.open || r.least ? "+" : "") + " years" : r.done ? "India first" : "India leads";
     r.sort = r.noyears ? 0.5 : r.behind ? r.gap : r.done ? r.gap : -1;
   });
   var gaps = ROWS.filter(function (r) { return r.behind && !r.noyears; }).map(function (r) { return r.gap; }).sort(function (a, b) { return a - b; });
   window.GAPS = gaps;
+  window.FLIPS = ROWS.filter(function (r) { return r.behind && r.flip; }).map(function (r) { return [r.flip, r.name]; }).sort();
 
   /* ---- the map ---------------------------------------------------------- */
 
@@ -164,8 +172,8 @@
   var small = matchMedia("(max-width: 62rem)"), current = null, year = null, chart = null, read = null;
 
   for (var d = 1950; d <= 2020; d += 10) {
-    var t = el("span", "", d);
-    t.style.left = pos(d) + "%";
+    var t = el("span", d === 1990 ? "flip" : "", d === 1990 ? FLIP : d);
+    t.style.left = pos(d === 1990 ? FLIP : d) + "%";
     axis.appendChild(t);
   }
 
@@ -284,7 +292,7 @@
     r.li.classList.add("on"); r.b.tabIndex = 0; r.b.setAttribute("aria-current", "true");
     chart = read = null;
     var body = $("detail"), v = verdict(r), p = el("p", "verdict");
-    p.append(el("b", "", v[0]), v[1]);
+    p.append(el("b", "", v[0]), v[1] + (r.flip ? " " + (r.behind ? "China" : "India") + " took the lead for good in " + r.flip + "." : ""));
     body.replaceChildren(el("h2", "", r.title), p);
     if (r.key) figure(r, body);
     if (r.bars) bars(r, body);

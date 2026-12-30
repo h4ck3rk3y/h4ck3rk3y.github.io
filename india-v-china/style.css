@@ -221,6 +221,11 @@ main {
   transform: translateX(-50%);
 }
 
+#axis .flip {
+  font-weight: 700;
+  color: var(--ink);
+}
+
 .rows {
   flex: 1;
   min-height: 0;
@@ -274,7 +279,10 @@ main {
 .track {
   position: relative;
   height: 100%;
-  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+  /* The upright marks 1991: (1991 - 1950) / 80 of the way across. */
+  background:
+    linear-gradient(var(--ink), var(--ink)) 51.25% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
 }
 
 .track > * {
@@ -659,7 +667,7 @@ dialog form button,
     font-size: 0.88rem;
   }
 
-  .axis span:nth-child(even) {
+  #axis span:nth-child(even) {
     visibility: hidden;
   }
 
