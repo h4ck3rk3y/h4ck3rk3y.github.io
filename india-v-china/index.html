@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India v China</title>
+<meta name="description" content="Who was ahead, year by year since 1950, in income, steel, chips, AI, railways, defence and sport, and how many years India has to catch up.">
+<meta name="author" content="Gyanendra Mishra">
+<meta property="og:title" content="India is about 20 years behind China">
+<meta property="og:description" content="Who was ahead, year by year since 1950, and how many years India has to catch up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gyani.net/india-v-china/">
+<meta property="og:image" content="https://gyani.net/india-v-china/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gyani.net/india-v-china/">
+<link rel="icon" href="../favicon.ico">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="sign">
+<div>
+<h1>India is about 20 years behind China</h1>
+<p>It was not always. Each row is coloured by who was ahead that year. The dots mark when China and India got to where India is today. Pick a row for its story.</p>
+</div>
+<div class="key">
+<div><i class="ramp in"></i> India भारत ahead</div>
+<div><i class="dot cn"></i> China got there</div>
+<div><i class="ramp cn"></i> China 中国 ahead</div>
+<div><i class="dot in"></i> India got there <i class="dot in plan"></i> planned</div>
+</div>
+</header>
+
+<main>
+<section class="map" id="map" aria-label="Every measure by year">
+<div class="axis" aria-hidden="true"><span></span><div id="axis"></div><span></span></div>
+<ol class="rows" id="rows"></ol>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="pill"></span></div>
+<div class="bar">
+<fieldset>
+<label><input type="radio" name="order" id="bygap" checked> Biggest gap first</label>
+<label><input type="radio" name="order" id="bytopic"> By topic</label>
+</fieldset>
+<button type="button" id="more">Sources and method</button>
+<a href="https://gyani.net/">Gyanendra Mishra</a>
+</div>
+</section>
+<aside class="panel" id="panel" aria-label="The chosen row">
+<button type="button" id="close">Close</button>
+<div id="detail"></div>
+</aside>
+</main>
+
+<noscript><p>This page draws its charts with JavaScript. The figures are in <a href="data.js">data.js</a>.</p></noscript>
+
+<dialog id="sources" aria-labelledby="sources-title">
+<form method="dialog"><button>Close</button></form>
+<h2 id="sources-title">Sources and method</h2>
+<p>For each row I take India's latest figure and find the first year China reached it. The number at the right is the years between the two. Where India has not done something yet, the count runs from the year China did it to today, with a plus sign.</p>
+<p>Twenty years is the median of the 23 rows that have a number. A different list would give a different answer. Bernstein's 2023 study used other measures and got <a href="https://thewire.in/economy/indias-economy-16-5-years-behind-chinas-bernstein-research-report">16.5 years</a>. It also does not mean India will look like China in 20 years, since China grew through factories and India is growing through services.</p>
+<p>The colour is deepest when one country is eight or more times ahead. Official Chinese figures are used as published. Railway lengths before 1978 leave out China's local lines, and missing years are filled with a straight line. Figures are the latest available on 30 December 2026.</p>
+<ul>
+<li>Income, exports, manufacturing, life expectancy, research spending, patents, population, internet use and IT exports: <a href="https://data.worldbank.org/?locations=IN-CN">World Bank</a></li>
+<li>Electricity and solar: Ember and the Energy Institute, through <a href="https://ourworldindata.org/grapher/per-capita-electricity-generation">Our World in Data</a></li>
+<li>Electric cars: the International Energy Agency, through <a href="https://ourworldindata.org/grapher/electric-car-sales">Our World in Data</a></li>
+<li>Steel: <a href="https://correlatesofwar.org/data-sets/national-material-capabilities/">Correlates of War</a> to 2022, then <a href="https://worldsteel.org/data/world-steel-in-figures/world-steel-in-figures-2026/">worldsteel</a></li>
+<li>Robots: <a href="https://www.automationmag.com/ifr-releases-world-robotics-2026-report/">International Federation of Robotics</a></li>
+<li>Mohali: <a href="https://en.wikipedia.org/wiki/Semi-Conductor_Laboratory">Semi-Conductor Laboratory</a>. Dholera: <a href="https://www.techtimes.com/articles/320824/20260717/indias-first-chip-fab-opens-90nm-two-process-nodes-below-what-tata-promised.htm">Tech Times</a>. Packaging plants: <a href="https://analyticsindiamag.com/deep-tech/what-india-actually-shipped-in-2026-13-semiconductor-milestones">Analytics India Magazine</a></li>
+<li>SMIC at <a href="https://design-reuse.com/news/13923/smic-2006-quarter-results.html">90nm</a>, <a href="https://www.qualcomm.com/news/onq/2014/12/smic-achieves-historic-manufacturing-milestone">28nm</a>, <a href="https://en.wikipedia.org/wiki/Semiconductor_Manufacturing_International_Corporation">14nm and 7nm</a>, and <a href="https://library.techinsights.com/public/analysis-view/FCT-2512-802">its latest</a>. <a href="https://chinabizinsider.com/how-china-built-22-of-the-worlds-chip-capacity/">China's wafer capacity</a></li>
+<li>AI labs: Artificial Analysis, <a href="https://artificialanalysis.ai/leaderboards/models">30 December 2026</a>, and <a href="https://www.businesstoday.in/technology/artificial-intelligence/story/the-cheapest-ai-in-the-world-is-indian-it-is-also-the-weakest-550371-2026-08-20">Business Today</a> for August. China in the top ten: <a href="https://www.scmp.com/tech/big-tech/article/3297435/alibabas-updated-qwen-ai-model-overtakes-deepseeks-v3-chatbot-ranking">South China Morning Post</a></li>
+<li>China's railways: <a href="https://www.stats.gov.cn/sj/ndsj/2012/html/P1604e.htm">National Bureau of Statistics</a> and <a href="https://en.people.cn/n3/2026/0104/c90000-20409806.html">Xinhua</a>. India's: <a href="https://ircep.gov.in/AboutUs.html">Indian Railways</a>, <a href="https://en.wikipedia.org/wiki/Mumbai%E2%80%93Ahmedabad_high-speed_rail_corridor">the bullet train</a> and <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2252124&amp;reg=3&amp;lang=1">electrification</a></li>
+<li>Military spending: SIPRI, through <a href="https://ourworldindata.org/grapher/military-spending-sipri">Our World in Data</a>. <a href="https://ourworldindata.org/grapher/nuclear-warhead-stockpiles">Warheads</a>, <a href="https://www.sipri.org/publications/2026/sipri-fact-sheets/trends-international-arms-transfers-2025">arms trade</a>, <a href="https://www.twz.com/air/how-many-j-20-stealth-fighters-does-china-actually-have" style="white-space:nowrap">J-20 count</a>, <a href="https://migflug.com/afterburner/amca-winner-one-month-tejas-mk1a-squadron-march-2027-ani-summit/">AMCA date</a></li>
+<li>Carriers: <a href="https://en.wikipedia.org/wiki/INS_Vikrant_(1961)">Vikrant</a>, <a href="https://en.wikipedia.org/wiki/Chinese_aircraft_carrier_Liaoning">Liaoning</a>, <a href="https://en.wikipedia.org/wiki/Chinese_aircraft_carrier_Fujian">Fujian</a>. Submarines: <a href="https://en.wikipedia.org/wiki/INS_Arihant">Arihant</a>, <a href="https://en.wikipedia.org/wiki/Type_091_submarine">Type 091</a></li>
+<li>Crewed flight: <a href="https://en.wikipedia.org/wiki/Shenzhou_5">Shenzhou 5</a> and <a href="https://en.wikipedia.org/wiki/Gaganyaan-4">Gaganyaan</a>. Mars: <a href="https://en.wikipedia.org/wiki/Mars_Orbiter_Mission">Mangalyaan</a> and <a href="https://en.wikipedia.org/wiki/Tianwen-1">Tianwen-1</a></li>
+<li>Olympics: <a href="https://en.wikipedia.org/wiki/India_at_the_Olympics">India</a> and <a href="https://en.wikipedia.org/wiki/China_at_the_Olympics">China</a>. <a href="https://en.wikipedia.org/wiki/2026_Asian_Games_medal_table">Asian Games</a>. Maths: <a href="https://www.imo-official.org/results/team/country/IND/">IMO</a>. Chess: <a href="https://en.wikipedia.org/wiki/Chess_Olympiad">Olympiad</a> and <a href="https://en.wikipedia.org/wiki/World_Chess_Championship_2026">world title</a></li>
+<li>Basketball: <a href="https://www.fiba.basketball/en/ranking/men">FIBA ranking</a>, <a href="https://en.wikipedia.org/wiki/FIBA_Asia_Cup">Asia Cup</a>, NBA drafts of <a href="https://en.wikipedia.org/wiki/Song_Tao_(basketball)">Song Tao</a>, <a href="https://www.nba.com/draft/2025/prospects/hansen-yang">Yang Hansen</a> and <a href="https://www.thescore.com/nba/news/785881">Satnam Singh</a></li>
+<li>Payments: <a href="https://www.zeebiz.com/india/news-upi-transactions-november-2026-24-72-billion-transactions-406248">UPI in November 2026</a></li>
+</ul>
+</dialog>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+</body>
+</html>

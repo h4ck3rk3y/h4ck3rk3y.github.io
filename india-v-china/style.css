@@ -1,0 +1,705 @@
+/* India v China. Yellow is the Indian Railways station board, blue the coaches,
+   red is China. Colours were checked for colour-blind separation and contrast. */
+
+@font-face {
+  font-family: "Anek Latin";
+  src: url("fonts/anek-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anek Bharat";
+  src: url("fonts/anek-devanagari-bharat.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0924, U+092D, U+0930, U+093E;
+}
+
+:root {
+  --ground: #ffffff;
+  --ink: #0d2240;
+  --soft: #51627b;
+  --line: #d5dde7;
+  --wash: #eef3f8;
+  --mid: #e3e9f0;
+  --india: #1557c0;
+  --china: #d4202a;
+  --sign: #ffcb05;
+  --edge: clamp(1rem, 2.4vw, 2.25rem);
+  --label: 9.2rem;
+  --lag: 5.4rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #0f1c2e;
+    --ink: #eaf0f8;
+    --soft: #a3b3c8;
+    --line: #2a3b52;
+    --wash: #17273c;
+    --mid: #2c3c52;
+    --india: #5b9bff;
+    --china: #f2555a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  min-height: 43rem;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1rem/1.45 "Anek Latin", "Anek Bharat", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--india);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+p,
+ol,
+dl,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ol {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  font-stretch: 82%;
+  line-height: 1.02;
+}
+
+.in {
+  --c: var(--india);
+}
+
+.cn {
+  --c: var(--china);
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.dot.plan {
+  background: var(--ground);
+  box-shadow: inset 0 0 0 0.17rem var(--c);
+}
+
+/* ---- the sign ---- */
+
+.sign {
+  --ink: #0d2240;
+  --ground: #ffcb05;
+  --india: #1557c0;
+  --china: #d4202a;
+  background: var(--sign);
+  color: var(--ink);
+  padding: 0.95rem var(--edge) 0.85rem;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.6rem 2.5rem;
+}
+
+.sign h1 {
+  font-size: clamp(1.75rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+}
+
+.sign p {
+  margin-top: 0.3rem;
+  max-width: 52rem;
+}
+
+.key {
+  flex: none;
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0.1rem 1.5rem;
+  font-size: 0.94rem;
+}
+
+.key div {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ramp {
+  width: 3.4rem;
+  height: 0.7rem;
+  flex: none;
+}
+
+.ramp.in {
+  background: linear-gradient(90deg, #1557c0, #cfdaea);
+}
+
+.ramp.cn {
+  background: linear-gradient(90deg, #ecd3d6, #d4202a);
+}
+
+/* ---- the map ---- */
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(22rem, 33vw, 29rem);
+  min-height: 0;
+}
+
+.map {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0.55rem 0 0;
+  touch-action: pan-y;
+}
+
+.axis {
+  flex: none;
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr) var(--lag);
+  column-gap: 0.9rem;
+  padding: 0 1rem 0 var(--edge);
+  height: 1.5rem;
+  font-size: 0.86rem;
+  color: var(--soft);
+}
+
+#axis {
+  position: relative;
+}
+
+#axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.rows {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  flex: 1 1 0;
+  min-height: 1.05rem;
+  display: grid;
+}
+
+.row.first {
+  margin-top: 0.45rem;
+}
+
+.row button {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr) var(--lag);
+  column-gap: 0.9rem;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+  padding: 0 1rem 0 var(--edge);
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.row button:hover {
+  background: var(--wash);
+}
+
+.row.on button {
+  background: var(--wash);
+  box-shadow: inset 0.3rem 0 0 var(--ink);
+  font-weight: 700;
+}
+
+.row button:focus-visible {
+  outline-offset: -3px;
+}
+
+.what {
+  white-space: nowrap;
+}
+
+.track {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+
+.track > * {
+  position: absolute;
+  top: 50%;
+}
+
+.strip {
+  height: 58%;
+  transform: translateY(-50%);
+}
+
+.link {
+  height: 2px;
+  margin-top: -1px;
+  background: var(--ink);
+}
+
+.link.rest {
+  opacity: 0.35;
+}
+
+.track .dot {
+  transform: translate(-50%, -50%);
+  border: 0;
+  outline: 2px solid var(--ground);
+}
+
+.row.on .track .dot,
+.row button:hover .track .dot {
+  outline-color: var(--wash);
+}
+
+.lag {
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.lag.at {
+  font-weight: 400;
+}
+
+.lag.at::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.cursor {
+  position: absolute;
+  inset: 0.45rem auto 2.4rem 0;
+  width: 0;
+  border-left: 1px solid var(--ink);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.cursor span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.4rem;
+  padding: 0 0.45rem;
+  border-radius: 3px;
+}
+
+.scrub .cursor {
+  visibility: visible;
+}
+
+.bar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 1.4rem;
+  min-height: 2.4rem;
+  padding: 0.3rem 1rem 0.3rem var(--edge);
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+.bar fieldset {
+  display: flex;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.bar label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.bar input {
+  accent-color: var(--india);
+  margin: 0;
+}
+
+.bar button {
+  border: 0;
+  padding: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.bar > :nth-child(2) {
+  margin-left: auto;
+}
+
+/* ---- the panel ---- */
+
+.panel {
+  background: var(--wash);
+  padding: 1.25rem 1.6rem 1.5rem;
+  overflow: auto;
+  min-height: 0;
+}
+
+.panel h2 {
+  font-size: 1.9rem;
+}
+
+.verdict {
+  margin-top: 0.35rem;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.verdict b {
+  display: block;
+}
+
+.sub {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--soft);
+}
+
+.read {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0.55rem 0 0.4rem;
+}
+
+.read span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.read b {
+  display: block;
+  font-size: 1.45rem;
+  font-stretch: 86%;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.read .none {
+  font-weight: 400;
+  color: var(--soft);
+}
+
+.plot svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.plot text {
+  font-size: 0.82rem;
+  fill: var(--soft);
+}
+
+.plot .end {
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.grid {
+  stroke: var(--line);
+}
+
+.cross {
+  stroke: var(--ink);
+}
+
+.ln {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.pt {
+  fill: var(--c);
+  stroke: var(--wash);
+  stroke-width: 2;
+}
+
+.note {
+  margin-top: 0.8rem;
+  text-wrap: pretty;
+}
+
+.events {
+  margin-top: 0.9rem;
+}
+
+.events li {
+  display: grid;
+  grid-template-columns: 2.6rem auto 1fr;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.3;
+}
+
+.events li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.events .dot.plan {
+  background: none;
+}
+
+.bars {
+  margin-top: 0.5rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.18rem 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.bars dd {
+  --c: var(--soft);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.bars dd.in {
+  --c: var(--india);
+}
+
+.bars dd.cn {
+  --c: var(--china);
+}
+
+.bars i:not(.dot) {
+  height: 1.05rem;
+  background: var(--c);
+  border-radius: 0 4px 4px 0;
+}
+
+#close {
+  display: none;
+}
+
+/* ---- sources ---- */
+
+dialog {
+  width: min(54rem, 100vw - 2rem);
+  max-height: 86dvh;
+  padding: 1.5rem 1.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgb(13 34 64 / 0.55);
+}
+
+dialog h2 {
+  font-size: 1.9rem;
+}
+
+dialog p {
+  margin-top: 0.75rem;
+  max-width: 42rem;
+}
+
+dialog ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 21rem 2;
+  column-gap: 2.5rem;
+  font-size: 0.94rem;
+}
+
+dialog li {
+  break-inside: avoid;
+  margin-bottom: 0.5rem;
+}
+
+dialog form {
+  float: right;
+}
+
+dialog form button,
+#close {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--ground);
+  padding: 0.3rem 0.8rem;
+}
+
+/* ---- phones and narrow windows: the panel becomes a sheet ---- */
+
+@media (max-width: 62rem) {
+  :root {
+    --label: 7.6rem;
+    --lag: 4.5rem;
+  }
+
+  body {
+    grid-template-rows: auto minmax(min-content, 1fr);
+    min-height: 100dvh;
+    height: auto;
+  }
+
+  .rows {
+    min-height: 34rem;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sign {
+    flex-wrap: wrap;
+    padding-block: 0.8rem 0.7rem;
+  }
+
+  .sign p {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+
+  .key {
+    font-size: 0.88rem;
+    gap: 0 clamp(0.7rem, 3vw, 1.4rem);
+  }
+
+  .ramp {
+    width: 2.2rem;
+  }
+
+  .axis,
+  .row button {
+    column-gap: 0.5rem;
+    padding-right: var(--edge);
+  }
+
+  .row button {
+    font-size: 0.88rem;
+  }
+
+  .axis span:nth-child(even) {
+    visibility: hidden;
+  }
+
+  .track .dot {
+    width: 0.62rem;
+    height: 0.62rem;
+  }
+
+  .bar > :nth-child(2) {
+    margin-left: 0;
+  }
+
+  .panel {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 2;
+    max-height: 82dvh;
+    padding: 1.1rem var(--edge) 1.5rem;
+    border-top: 3px solid var(--ink);
+    transform: translateY(105%);
+    visibility: hidden;
+    transition: transform 0.25s ease-out, visibility 0s 0.25s;
+  }
+
+  .panel.open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.25s ease-out;
+  }
+
+  #close {
+    display: block;
+    float: right;
+    position: sticky;
+    top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
