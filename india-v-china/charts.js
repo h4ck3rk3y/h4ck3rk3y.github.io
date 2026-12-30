@@ -102,7 +102,9 @@
       note: "Beijing to Tianjin opened in August 2008. India's first stretch, Surat to Bilimora, is due on 15 August 2027, and the full Mumbai to Ahmedabad line in 2029." },
 
     { id: "military", topic: 5, name: "Military spending", title: "Military spending", sub: "Billions of constant 2024 US dollars", key: "mil", f: F.bn,
-      note: "India spent slightly more in 1989 and 1990. China now has 620 nuclear warheads to India's 190. India is the world's second largest arms importer. China's imports fell 72% in five years and it is the fifth largest exporter." },
+      note: "India spent slightly more in 1989 and 1990. India is the world's second largest arms importer. China's imports fell 72% in five years and it is the fifth largest exporter." },
+    { id: "nuclear", topic: 5, name: "Nuclear warheads", title: "Nuclear warheads", sub: "Estimated stockpile", key: "nuclear", f: F.n,
+      note: "China first tested a bomb in 1964 and India in 1974, though India's stockpile is only counted from 1998. This is a choice as much as a race. China held at about 235 for thirty years, then more than doubled its stock after 2019. These are warheads, because good yearly counts of missiles are hard to find." },
     { id: "stealth", topic: 5, name: "Stealth fighter", title: "First flight of a stealth fighter", done: [2011.03, 0], plan: 2028.7, planned: "September 2028", did: "January 2011",
       note: "Estimates of China's J-20 fleet run from 300 to 500. India has none.",
       events: [[2011, "CN", "J-20 first flies"], [2028, "IN", "AMCA due to fly", 1]] },
@@ -141,7 +143,7 @@
       r.lead = function (y) { // above 1 means India leads
         var i = r.fi[y], c = r.fc[y];
         if (i == null || c == null || (!i && !c)) return null;
-        return r.rank ? c / i : !c ? 99 : i / c;
+        return r.rank ? c / i : i / c; // 0 or Infinity when only one has any
       };
     }
     if (r.done) {
@@ -162,9 +164,6 @@
     r.lag = r.noyears ? "not yet" : r.behind ? r.gap + (r.open || r.least ? "+" : "") + " years" : r.done ? "India first" : "India leads";
     r.sort = r.noyears ? 0.5 : r.behind ? r.gap : r.done ? r.gap : -1;
   });
-  var gaps = ROWS.filter(function (r) { return r.behind && !r.noyears; }).map(function (r) { return r.gap; }).sort(function (a, b) { return a - b; });
-  window.GAPS = gaps;
-  window.FLIPS = ROWS.filter(function (r) { return r.behind && r.flip; }).map(function (r) { return [r.flip, r.name]; }).sort();
 
   /* ---- the map ---------------------------------------------------------- */
 
@@ -173,7 +172,7 @@
 
   for (var d = 1950; d <= 2020; d += 10) {
     var t = el("span", d === 1990 ? "flip" : "", d === 1990 ? FLIP : d);
-    t.style.left = pos(d === 1990 ? FLIP : d) + "%";
+    t.style.left = pos((d === 1990 ? FLIP : d) + 0.5) + "%";
     axis.appendChild(t);
   }
 
@@ -227,24 +226,43 @@
   $("bygap").addEventListener("change", arrange);
   $("bytopic").addEventListener("change", arrange);
 
+  // Who was ahead in a given year, as a label and a colour.
+  function standing(r, y) {
+    if (!r.key) {
+      var cn = Math.floor(r.done[0]) <= y, ind = r.done[1] > 0 && Math.floor(r.done[1]) <= y;
+      return cn && ind ? ["both", "none"] : cn ? ["China only", "cn"] : ind ? ["India only", "in"] : ["neither", "none"];
+    }
+    // After a series ends, its latest figure still stands.
+    var k = r.lead(Math.min(y, r.iy, r.cy));
+    if (k == null) return r.done && y < r.done[0] ? ["neither", "none"] : ["no data", "none"];
+    if (k === 0) return ["China only", "cn"];
+    if (k === Infinity) return ["India only", "in"];
+    var times = Math.max(k, 1 / k), more = Math.round((times - 1) * 100);
+    if (!more) return ["level", "none"];
+    return [times < 1.1 ? "by " + more + "%" : num(times, times < 10 ? 1 : 0) + " times", k > 1 ? "in" : "cn"];
+  }
+
+  // Both upright lines sit in the middle of their year, so they meet on 1991.
+  function stand(line, y) {
+    var tr = ROWS[0].track.getBoundingClientRect(), m = map.getBoundingClientRect();
+    line.style.left = Math.round(tr.left - m.left + (tr.width * (y + 0.5 - FROM)) / (TO - FROM)) + "px";
+  }
+  new ResizeObserver(function () { stand($("mark"), FLIP); }).observe(list);
+
   // Pick a year anywhere on the page and everything shows that year.
   function setYear(y) {
     if (y === year) return;
     year = y;
     document.body.classList.toggle("scrub", y != null);
     if (y != null) {
-      var tr = ROWS[0].track.getBoundingClientRect(), m = map.getBoundingClientRect();
-      var x = tr.left - m.left + (tr.width * (y + 0.5 - FROM)) / (TO - FROM);
-      cursor.style.transform = "translateX(" + x + "px)";
+      stand(cursor, y);
       pill.textContent = y;
     }
     ROWS.forEach(function (r) {
       if (y == null) { r.lagEl.textContent = r.lag; r.lagEl.className = "lag"; return; }
-      var k = r.key ? r.lead(y) : null;
-      if (k == null) { r.lagEl.textContent = ""; r.lagEl.className = "lag"; return; }
-      var times = Math.max(k, 1 / k), who = k > 1 ? "in" : "cn";
-      r.lagEl.className = "lag at " + who;
-      r.lagEl.textContent = times < 1.05 ? "level" : times > 50 ? "all" : num(times, times < 10 ? 1 : 0) + " times";
+      var s = standing(r, y);
+      r.lagEl.textContent = s[0];
+      r.lagEl.className = "lag at " + s[1];
     });
     if (read) read(y);
     if (chart) chart(y);
@@ -359,8 +377,8 @@
     fig.append(el("figcaption", "sub", r.sub), rd, plot);
     body.appendChild(fig);
     read = function (y) {
-      cell.IN(y == null ? r.iy : y, r.fi, r.I);
-      cell.CN(y == null ? r.cy : y, r.fc, r.C);
+      cell.IN(y == null ? r.iy : Math.min(y, r.iy), r.fi, r.I);
+      cell.CN(y == null ? r.cy : Math.min(y, r.cy), r.fc, r.C);
     };
     read(null);
 

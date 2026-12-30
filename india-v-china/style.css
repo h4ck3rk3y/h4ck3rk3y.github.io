@@ -279,10 +279,7 @@ main {
 .track {
   position: relative;
   height: 100%;
-  /* The upright marks 1991: (1991 - 1950) / 80 of the way across. */
-  background:
-    linear-gradient(var(--ink), var(--ink)) 51.25% 0 / 1px 100% no-repeat,
-    linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
 }
 
 .track > * {
@@ -326,7 +323,11 @@ main {
   font-weight: 400;
 }
 
-.lag.at::before {
+.lag.none {
+  color: var(--soft);
+}
+
+.lag.at:not(.none)::before {
   content: "";
   display: inline-block;
   width: 0.6rem;
@@ -334,6 +335,15 @@ main {
   margin-right: 0.35rem;
   border-radius: 50%;
   background: var(--c);
+}
+
+.mark {
+  position: absolute;
+  inset: 2.05rem auto 2.4rem 0;
+  width: 0;
+  border-left: 1px solid var(--ink);
+  opacity: 0.3;
+  pointer-events: none;
 }
 
 .cursor {
@@ -621,7 +631,7 @@ dialog form button,
 @media (max-width: 62rem) {
   :root {
     --label: 7.6rem;
-    --lag: 4.5rem;
+    --lag: 4.95rem;
   }
 
   body {
